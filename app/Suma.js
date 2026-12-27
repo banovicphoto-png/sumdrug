@@ -14,7 +14,7 @@ const x=r.left+r.width/2,y=r.top+r.height/2,q=Math.random()*6.28,m=r.width*(.55+
 s.animate([{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:1},{transform:`translate(${x+Math.cos(q)*m}px,${y+Math.sin(q)*m}px) rotate(${q*120}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'ease-out'}).onfinish=()=>s.remove()}}
 function turn(x){a+=x;const s=Math.floor(a/30);if(s!==step){step=s;if(drag||Math.abs(v)>2.5){note();burst(1)}}}
 const box=document.querySelector('.songs'),d=document.querySelector('.disc'),img=d.firstChild,p=document.querySelector('.play');
-function pick(i,spin){img.src=F[i];p.href='https://www.youtube.com/watch?v='+S[i][1];document.querySelector('.player iframe').src='https://www.youtube-nocookie.com/embed/'+S[i][1];[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));if(spin){on=true;burst(10)}deck.classList.toggle("playing",on)}
+function pick(i,spin){img.src=F[i];p.href='https://www.youtube.com/watch?v='+S[i][1];[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));if(spin){on=true;burst(10)}deck.classList.toggle("playing",on)}
 box.textContent='';S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>pick(i,true);box.append(b)});pick(0,false);
 d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);drag={p:angle(e),moved:0};v=0};
 d.onpointermove=e=>{if(!drag)return;const n=angle(e),x=((n-drag.p+540)%360)-180;drag.p=n;drag.moved+=Math.abs(x);v=x;last=performance.now();turn(x)};
